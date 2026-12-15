@@ -2,7 +2,7 @@ package com.zifang.z.mask.starter.config;
 
 import com.zifang.z.mask.core.service.MaskService;
 import com.zifang.z.mask.core.support.DefaultPolicies;
-import com.zifang.z.sense.core.service.SenseService;
+import com.zifang.z.security.sense.core.service.SenseService;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;

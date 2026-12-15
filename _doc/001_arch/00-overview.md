@@ -8,7 +8,7 @@
 (text, hits) ──▶ 策略匹配（类别 × 分级 → MaskPolicy）──▶ 按位置倒序替换 ──▶ 脱敏后文本 + 明细
 ```
 
-边界一句话：**只做「怎么遮」**——不识别（z-sense 的活）、不管密钥（`SecretResolver` 的活）、
+边界一句话：**只做「怎么遮」**——不识别（z-security-sense 的活）、不管密钥（`SecretResolver` 的活）、
 不决定遮不遮（编排层 z-security 的活）。
 
 ## 2. 模块与依赖方向
@@ -29,7 +29,7 @@ z-mask/
         └── api/       MaskController（/z-team/api/mask/apply）· MaskHealthController（/api/mask/health）
 ```
 
-依赖方向是**单向**的：`z-mask-core → z-sense-core`（识别结果作为输入），z-sense 反向不依赖本仓。
+依赖方向是**单向**的：`z-mask-core → z-security-sense-core`（识别结果作为输入），z-security-sense 反向不依赖本仓。
 全族四层（sense / mask / watermark / audit）互不循环，编排层是唯一横向拼装点。
 **引擎装配只有一处**（starter）：web 不重复定义 `MaskService`；识别服务由 starter 的
 `ObjectProvider` 惰性取，有就用、没有就 `new` 兜底。
@@ -53,11 +53,11 @@ z-mask/
 | 情况 | 处理 |
 |---|---|
 | 越界（`start<0` / `end≤start` / `end>文本长`） | **跳过该条**，不抛异常 |
-| 命中重叠 | **与 z-sense 同算法消解**：级别高者替换旧命中，同级留先注册者 |
+| 命中重叠 | **与 z-security-sense 同算法消解**：级别高者替换旧命中，同级留先注册者 |
 | 结果与文本长度对不上 | **退回自识别**（牺牲一次识别换「不漏遮 + 不错位」） |
 | 命中列表为空 | 原样返回（该类别未配策略 ⇒ 不脱敏） |
 
-> ⚠ 消解口径**必须与 z-sense 完全一致**。上游已经消解过的命中，这里若按另一套规则再消一次
+> ⚠ 消解口径**必须与 z-security-sense 完全一致**。上游已经消解过的命中，这里若按另一套规则再消一次
 > 可能消出不同结果 ⇒ 脱敏位置与识别位置对不上 ⇒ 错位遮蔽。这是「按命中脱敏」路径最容易踩的坑，
 > 已有单测钉住。
 
@@ -107,5 +107,5 @@ z-mask/
 
 - 复跑与验收读数：[`_doc/005_testing/001_验收复跑.md`](_doc/005_testing/001_验收复跑.md)
 - 端口 / 环境变量 / 启动方式：[`_doc/002_deploy/00-deploy.md`](_doc/002_deploy/00-deploy.md)
-- 上游识别口径：z-sense [`_doc/001_arch/00-overview.md`](../../../z-sense/_doc/001_arch/00-overview.md)
+- 上游识别口径：z-security-sense [`_doc/001_arch/00-overview.md`](../../../z-security-sense/_doc/001_arch/00-overview.md)
 - 立项口径：lead [`002_项目需求/001_特性需求/015_z-security_数据安全线`](../../../z-opc-foundation-lead/002_项目需求/001_特性需求/015_z-security_数据安全线/)

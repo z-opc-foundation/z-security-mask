@@ -55,8 +55,8 @@
 
         <dependency>
             <groupId>io.github.yuku123</groupId>
-            <artifactId>z-sense-core</artifactId>
-            <version>${z-sense.version}</version>
+            <artifactId>z-security-sense-core</artifactId>
+            <version>${z-security-sense.version}</version>
         </dependency>
         <!-- MybatisSqlSessionFactoryBean（本域 sqlSessionFactory 装配用）。 -->
         <dependency>

@@ -5,11 +5,11 @@ import com.zifang.z.mask.core.domain.MaskType;
 import com.zifang.z.mask.core.service.MaskResult;
 import com.zifang.z.mask.core.service.MaskService;
 import com.zifang.z.mask.core.support.DefaultPolicies;
-import com.zifang.z.sense.core.domain.SenseResult;
-import com.zifang.z.sense.core.domain.SensitiveCategory;
-import com.zifang.z.sense.core.domain.SensitiveHit;
-import com.zifang.z.sense.core.domain.SensitiveLevel;
-import com.zifang.z.sense.core.service.SenseService;
+import com.zifang.z.security.sense.core.domain.SenseResult;
+import com.zifang.z.security.sense.core.domain.SensitiveCategory;
+import com.zifang.z.security.sense.core.domain.SensitiveHit;
+import com.zifang.z.security.sense.core.domain.SensitiveLevel;
+import com.zifang.z.security.sense.core.service.SenseService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -76,7 +76,7 @@ class MaskByHitsTest {
     void doesNotCallDetector() {
         // 计数器：识别器被调用几次
         int[] calls = {0};
-        SenseService counting = new SenseService(new com.zifang.z.sense.core.spi.SensitiveDetector() {
+        SenseService counting = new SenseService(new com.zifang.z.security.sense.core.spi.SensitiveDetector() {
             @Override
             public SenseResult detect(String text) {
                 calls[0]++;

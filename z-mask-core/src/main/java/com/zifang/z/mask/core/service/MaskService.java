@@ -3,11 +3,11 @@ package com.zifang.z.mask.core.service;
 import com.zifang.z.mask.core.domain.MaskPolicy;
 import com.zifang.z.mask.core.domain.MaskType;
 import com.zifang.z.mask.core.spi.MaskStrategy;
-import com.zifang.z.sense.core.domain.SenseResult;
-import com.zifang.z.sense.core.domain.SensitiveCategory;
-import com.zifang.z.sense.core.domain.SensitiveHit;
-import com.zifang.z.sense.core.domain.SensitiveLevel;
-import com.zifang.z.sense.core.service.SenseService;
+import com.zifang.z.security.sense.core.domain.SenseResult;
+import com.zifang.z.security.sense.core.domain.SensitiveCategory;
+import com.zifang.z.security.sense.core.domain.SensitiveHit;
+import com.zifang.z.security.sense.core.domain.SensitiveLevel;
+import com.zifang.z.security.sense.core.service.SenseService;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -99,7 +99,7 @@ public class MaskService {
      *
      * <p><b>位置契约（调用方必须保证）</b>：命中的 {@code [start, end)} 必须是针对
      * <b>同一份原文</b>的偏移。本方法会做**边界校验**（越界命中直接跳过，不抛异常）
-     * 与<b>重叠消解</b>（级别高者替换旧命中，同级先注册者留 —— 与 z-sense 的口径完全一致）。
+     * 与<b>重叠消解</b>（级别高者替换旧命中，同级先注册者留 —— 与 z-security-sense 的口径完全一致）。
      *
      * <p><b>兜底口径</b>：命中列表为空 ⇒ 原样返回（该类别未配策略 ⇒ 不脱敏，
      * 与 {@link #mask(String)} 一致）；**绝不因为「没命中」而返回原文里该遮的东西** ——
@@ -154,7 +154,7 @@ public class MaskService {
      * <p>口径：
      * <ol>
      *   <li><b>边界校验</b>：越界命中（start &lt; 0 / end ≤ start / end &gt; 文本长）直接跳过；</li>
-     *   <li><b>重叠消解</b>：级别高者**替换**旧命中，同级先注册者留（**与 z-sense 完全一致**）；</li>
+     *   <li><b>重叠消解</b>：级别高者**替换**旧命中，同级先注册者留（**与 z-security-sense 完全一致**）；</li>
      *   <li><b>倒序替换</b>：避免前段长度变化导致后段位置偏移；</li>
      *   <li><b>明细排回升序</b>：对外一律按位置升序。</li>
      * </ol>
@@ -199,13 +199,13 @@ public class MaskService {
     /**
      * 命中列表的**边界校验 + 重叠消解**。
      *
-     * <p>⚠ 外部传入的命中列表**不保证**已消解（z-sense 内部产出的已消解，但调用方
+     * <p>⚠ 外部传入的命中列表**不保证**已消解（z-security-sense 内部产出的已消解，但调用方
      * 可能自己拼）⇒ 本方法做一次兜底消解。
      *
-     * <p><b>★ 消解口径必须与 z-sense 的 {@code SenseResult#addHit} 完全一致</b>：
+     * <p><b>★ 消解口径必须与 z-security-sense 的 {@code SenseResult#addHit} 完全一致</b>：
      * 重叠时**级别高者替换**旧命中（不是「先占位者一律留」），
      * 级别相同时**先注册者留** ⇒ 结果稳定可复现。
-     * 若本仓与 z-sense 口径不一致 ⇒ 上游消过解的命中在这里被再消一次，
+     * 若本仓与 z-security-sense 口径不一致 ⇒ 上游消过解的命中在这里被再消一次，
      * 可能与上游**消出不同结果** ⇒ 脱敏位置与识别位置对不上 ⇒ 错位遮蔽。
      *
      * @param text  原文（用于边界校验）

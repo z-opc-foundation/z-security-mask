@@ -2,8 +2,8 @@ package com.zifang.z.mask.core.support;
 
 import com.zifang.z.mask.core.domain.MaskPolicy;
 import com.zifang.z.mask.core.domain.MaskType;
-import com.zifang.z.sense.core.domain.SensitiveCategory;
-import com.zifang.z.sense.core.domain.SensitiveLevel;
+import com.zifang.z.security.sense.core.domain.SensitiveCategory;
+import com.zifang.z.security.sense.core.domain.SensitiveLevel;
 
 import java.util.ArrayList;
 import java.util.List;

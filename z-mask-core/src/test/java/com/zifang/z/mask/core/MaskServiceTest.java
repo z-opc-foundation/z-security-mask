@@ -5,9 +5,9 @@ import com.zifang.z.mask.core.domain.MaskType;
 import com.zifang.z.mask.core.service.MaskResult;
 import com.zifang.z.mask.core.service.MaskService;
 import com.zifang.z.mask.core.support.DefaultPolicies;
-import com.zifang.z.sense.core.domain.SensitiveCategory;
-import com.zifang.z.sense.core.domain.SensitiveLevel;
-import com.zifang.z.sense.core.service.SenseService;
+import com.zifang.z.security.sense.core.domain.SensitiveCategory;
+import com.zifang.z.security.sense.core.domain.SensitiveLevel;
+import com.zifang.z.security.sense.core.service.SenseService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

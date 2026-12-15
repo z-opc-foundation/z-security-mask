@@ -3,7 +3,7 @@
 > **脱敏与遮蔽引擎** —— 按敏感命中位置执行遮蔽，策略即数据。
 > 边界一句话：**只做「怎么遮」，不识别、不管密钥、不决定遮不遮。**
 
-安全线四层能力栈的执行层。同族：`z-sense`（识别底座）· `z-watermark`（水印）· `z-audit`（审计）· `z-security`（编排）。
+安全线四层能力栈的执行层。同族：`z-security-sense`（识别底座）· `z-watermark`（水印）· `z-audit`（审计）· `z-security`（编排）。
 
 立项文档：lead `002_项目需求/001_特性需求/015_z-security_数据安全线`。
 
@@ -15,7 +15,7 @@
 | 坐标 | `io.github.yuku123:z-mask`，版本 `1.0.0` |
 | parent | `io.github.yuku123:z-boot-parent:1.2.2`（Java 17 / Spring Boot 3.3.13 火车） |
 | 包名 | `com.zifang.z.mask.core.*` |
-| 依赖 | `z-sense-core`（**识别结果为输入**，反向不依赖） |
+| 依赖 | `z-security-sense-core`（**识别结果为输入**，反向不依赖） |
 | 端口 | 8095 |
 | 模块 | `z-mask-core` · `z-mask-starter` · `z-mask-web` |
 
@@ -39,7 +39,7 @@
 
 ## 🔑 核心口径
 
-### 识别一次、脱敏一次（以 z-sense 结果为输入）
+### 识别一次、脱敏一次（以 z-security-sense 结果为输入）
 
 ```
 文本 ──sense.detect──▶ 命中列表（带 [start,end)）
@@ -71,11 +71,11 @@
 | 情况 | 处理 |
 |---|---|
 | 命中越界（start<0 / end≤start / end>文本长） | **跳过该条**（不抛异常） |
-| 命中重叠 | **与 z-sense 同算法消解**：级别高者**替换**旧命中，同级先注册者留 |
+| 命中重叠 | **与 z-security-sense 同算法消解**：级别高者**替换**旧命中，同级先注册者留 |
 | 识别结果与文本**长度对不上** | **退回自识别**（牺牲一次识别，换「不漏遮 + 不错位」） |
 | 命中列表为空 | 原样返回（该类别未配策略 ⇒ 不脱敏） |
 
-> ⚠ **消解口径必须与 z-sense 完全一致**：若本仓与上游口径不同 ⇒ 上游已消解的命中
+> ⚠ **消解口径必须与 z-security-sense 完全一致**：若本仓与上游口径不同 ⇒ 上游已消解的命中
 > 在这里被再消一次可能消出**不同结果** ⇒ 脱敏位置与识别位置对不上 ⇒ 错位遮蔽。
 > 这条是「按命中脱敏」路径最容易踩的坑，已写进单测。
 
@@ -232,7 +232,7 @@ minLevel 门控同样贯穿。
 | [z-schedule](https://github.com/z-opc-foundation/z-schedule) | 分布式任务调度中枢（对标 XXL-Job）——选主 + 时间环排期，starter 嵌入宿主 |
 | [z-script](https://github.com/z-opc-foundation/z-script) | 多 DSL 脚本平台 + Mock 平台——沙箱执行/版本灰度/可注册 MCP Tool，starter 内嵌 |
 | [z-security](https://github.com/z-opc-foundation/z-security) | 数据安全域编排层——场景→策略→识别→脱敏→水印→审计 四段流水线编排 |
-| [z-sense](https://github.com/z-opc-foundation/z-sense) | 敏感识别与分类分级引擎——数据安全线底座（规则目录 + 可插拔识别器 + 分类分级） |
+| [z-security-sense](https://github.com/z-opc-foundation/z-security-sense) | 敏感识别与分类分级引擎——数据安全线底座（规则目录 + 可插拔识别器 + 分类分级） |
 | [z-skill](https://github.com/z-opc-foundation/z-skill) | Skill 平台聚合器——归一化各家 Skill 形状，再按各家 API 形状发回 |
 | [z-surl](https://github.com/z-opc-foundation/z-surl) | 短网址服务——短码生成/解析/命中统计，starter 一行集成 |
 | [z-task](https://github.com/z-opc-foundation/z-task) | 任务协作平台——项目空间/看板/任务卡片（看板范式，对标 Trello·Teambition） |

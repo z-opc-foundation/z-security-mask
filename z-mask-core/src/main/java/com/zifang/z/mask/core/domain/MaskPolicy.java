@@ -1,7 +1,7 @@
 package com.zifang.z.mask.core.domain;
 
-import com.zifang.z.sense.core.domain.SensitiveCategory;
-import com.zifang.z.sense.core.domain.SensitiveLevel;
+import com.zifang.z.security.sense.core.domain.SensitiveCategory;
+import com.zifang.z.security.sense.core.domain.SensitiveLevel;
 
 import java.util.HashMap;
 import java.util.Map;

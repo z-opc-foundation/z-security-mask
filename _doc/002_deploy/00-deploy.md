@@ -11,7 +11,7 @@
 | Java / 框架 | 17 / Spring Boot 3.3.13 火车（parent `z-boot-parent:1.2.0`） |
 | HTTP 面 | `POST /z-team/api/mask/apply`（脱敏）· `GET /api/mask/health`（健康） |
 | 自动装配 | `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` → `MaskAutoConfiguration` |
-| 上游 | 依赖 `z-sense-core`（识别结果为输入；z-sense 端口 `8094` 与本仓无运行时耦合） |
+| 上游 | 依赖 `z-security-sense-core`（识别结果为输入；z-security-sense 端口 `8094` 与本仓无运行时耦合） |
 | 制品 | 本轮**不发 Maven Central** |
 
 ## 2. 环境变量

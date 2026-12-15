@@ -69,8 +69,8 @@
         <!-- 本地夹具库版本（H2 跑 DDL 幂等与接口可路由，不连任何真实库）。 -->
         <h2.version>2.2.224</h2.version>
 
-        <!-- 安全线族内坐标（z-sense 是本仓策略输入）。 -->
-        <z-sense.version>1.0.0</z-sense.version>
+        <!-- 安全线族内坐标（z-security-sense 是本仓策略输入）。 -->
+        <z-security-sense.version>1.0.0</z-security-sense.version>
 
         <!-- ⚠️ 发 Maven Central 口径具备（namespace io.github.yuku123），**本轮不发制品** -->
         <maven.deploy.skip>false</maven.deploy.skip>
@@ -102,8 +102,8 @@
             <!-- 族内依赖钉版本（就近 DM，z-boot-parent 接入面 pin 未收录新族坐标）。 -->
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-sense-core</artifactId>
-                <version>${z-sense.version}</version>
+                <artifactId>z-security-sense-core</artifactId>
+                <version>${z-security-sense.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
