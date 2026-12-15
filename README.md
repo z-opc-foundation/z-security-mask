@@ -3,7 +3,7 @@
 > **脱敏与遮蔽引擎** —— 按敏感命中位置执行遮蔽，策略即数据。
 > 边界一句话：**只做「怎么遮」，不识别、不管密钥、不决定遮不遮。**
 
-安全线四层能力栈的执行层。同族：`z-security-sense`（识别底座）· `z-watermark`（水印）· `z-audit`（审计）· `z-security`（编排）。
+安全线四层能力栈的执行层。同族：`z-security-sense`（识别底座）· `z-security-watermark`（水印）· `z-audit`（审计）· `z-security`（编排）。
 
 立项文档：lead `002_项目需求/001_特性需求/015_z-security_数据安全线`。
 
@@ -241,7 +241,7 @@ minLevel 门控同样贯穿。
 | [z-util](https://github.com/z-opc-foundation/z-util) | 底层 Java 工具库——89 个模块 POM，Java 8/17 口径，按需引用按需升级 |
 | [z-vector](https://github.com/z-opc-foundation/z-vector) | 自研 Java 向量数据库——嵌入式+可独立部署，ANN+Payload 过滤，兼容 Qdrant REST |
 | [z-voice-demo](https://github.com/z-opc-foundation/z-voice-demo) | 语音链路 demo——流式识别→kernel LLM→流式 TTS→可打断 的契约验证实现 |
-| [z-watermark](https://github.com/z-opc-foundation/z-watermark) | 水印引擎——显式文字/图片隐写/盲水印，三种技术成对「打+验」 |
+| [z-security-watermark](https://github.com/z-opc-foundation/z-security-watermark) | 水印引擎——显式文字/图片隐写/盲水印，三种技术成对「打+验」 |
 | [z-webide](https://github.com/z-opc-foundation/z-webide) | 企业级 WebIDE 后端——Git 仓/共享目录秒变 code-server 实例，全生命周期管理 |
 | [z-wf](https://github.com/z-opc-foundation/z-wf) | 自研流程引擎——不依赖 Camunda/Flowable，定义层与运行时全自研 |
 
