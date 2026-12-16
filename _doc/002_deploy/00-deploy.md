@@ -50,7 +50,7 @@ z.base.db.security-mask.password=
 ## 4. 建表
 
 **本仓无 DDL**：10 条默认策略内置在 `support/DefaultPolicies`，M1 不读库，因此没有本仓要建的表。
-安全线需要建表的是 z-audit（哈希链台账）与 z-security（策略表），执行清单属**人工动作**，
+安全线需要建表的是 z-security-audit（哈希链台账）与 z-security（策略表），执行清单属**人工动作**，
 见 [`_doc/005_testing/001_验收复跑.md`](_doc/005_testing/001_验收复跑.md) §4。
 
 ## 5. 构建与验证

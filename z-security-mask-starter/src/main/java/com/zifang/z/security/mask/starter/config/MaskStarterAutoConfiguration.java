@@ -5,6 +5,7 @@ import com.zifang.z.security.mask.core.support.DefaultPolicies;
 import com.zifang.z.security.sense.core.service.SenseService;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.AutoConfigureAfter;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 
@@ -28,6 +29,7 @@ import org.springframework.context.annotation.Bean;
  * @author zifang
  */
 @AutoConfiguration
+@AutoConfigureAfter(name = "com.zifang.z.security.starter.config.SecurityStarterAutoConfiguration")
 public class MaskStarterAutoConfiguration {
 
     /**

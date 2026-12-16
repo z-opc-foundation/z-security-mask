@@ -3,7 +3,7 @@
 > **脱敏与遮蔽引擎** —— 按敏感命中位置执行遮蔽，策略即数据。
 > 边界一句话：**只做「怎么遮」，不识别、不管密钥、不决定遮不遮。**
 
-安全线四层能力栈的执行层。同族：`z-security-sense`（识别底座）· `z-security-watermark`（水印）· `z-audit`（审计）· `z-security`（编排）。
+安全线四层能力栈的执行层。同族：`z-security-sense`（识别底座）· `z-security-watermark`（水印）· `z-security-audit`（审计）· `z-security`（编排）。
 
 立项文档：lead `002_项目需求/001_特性需求/015_z-security_数据安全线`。
 
@@ -186,7 +186,7 @@ minLevel 门控同样贯穿。
 | [z-agent](https://github.com/z-opc-foundation/z-agent) | 云端 Agent 平台的库与 starter——ReAct/Plan 实现 + 注册中心 + REST 网关 + 只读控制面 |
 | [z-agent-kernel](https://github.com/z-opc-foundation/z-agent-kernel) | Agent 框架基座——消息/工具/记忆/provider/会话 SPI + 轻量默认实现（纯 POJO 无 Spring） |
 | [z-asset](https://github.com/z-opc-foundation/z-asset) | 企业资产台账——实物设备全生命周期 + 域名/证书/许可到期提醒 |
-| [z-audit](https://github.com/z-opc-foundation/z-audit) | 审计与合规留痕——事件模型 + 哈希链 + 事件出口 SPI + 留存期策略 |
+| [z-security-audit](https://github.com/z-opc-foundation/z-security-audit) | 审计与合规留痕——事件模型 + 哈希链 + 事件出口 SPI + 留存期策略 |
 | [z-biz](https://github.com/z-opc-foundation/z-biz) | 商务外壳域——客户/合同/票据/对账四聚合 |
 | [z-biz-erp](https://github.com/z-opc-foundation/z-biz-erp) | 进销存 ERP——商品/客商/采购/销售/库存流水/应收应付核销（z-biz 业务线） |
 | [z-security](https://github.com/z-opc-foundation/z-security) | 业务数据安全防护入口——场景化策略注册 + 安全线四段流水线对外编排 |
