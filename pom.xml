@@ -12,14 +12,14 @@
     </parent>
 
     <groupId>io.github.yuku123</groupId>
-    <artifactId>z-mask</artifactId>
+    <artifactId>z-security-mask</artifactId>
     <version>${revision}</version>
     <packaging>pom</packaging>
 
     <name>脱敏与遮蔽引擎 :: root</name>
     <description>脱敏与遮蔽引擎：策略化脱敏（掩码/哈希/部分保留/加密/自定义），消费敏感识别结果作为策略输入</description>
 
-    <url>https://github.com/z-opc-foundation/z-mask</url>
+    <url>https://github.com/z-opc-foundation/z-security-mask</url>
     <licenses>
         <license>
             <name>Apache License, Version 2.0</name>
@@ -41,17 +41,17 @@
         </developer>
     </developers>
     <scm>
-        <connection>scm:git:https://github.com/z-opc-foundation/z-mask.git</connection>
-        <developerConnection>scm:git:git@github.com:z-opc-foundation/z-mask.git</developerConnection>
-        <url>https://github.com/z-opc-foundation/z-mask</url>
+        <connection>scm:git:https://github.com/z-opc-foundation/z-security-mask.git</connection>
+        <developerConnection>scm:git:git@github.com:z-opc-foundation/z-security-mask.git</developerConnection>
+        <url>https://github.com/z-opc-foundation/z-security-mask</url>
         <tag>HEAD</tag>
     </scm>
 
     <modules>
-        <module>z-mask-core</module>
+        <module>z-security-mask-core</module>
         <!-- starter = 引擎装配（宿主嵌入用，无 web / 健康检查 / 数据源包袱）；web = 管控面部署。 -->
-        <module>z-mask-starter</module>
-        <module>z-mask-web</module>
+        <module>z-security-mask-starter</module>
+        <module>z-security-mask-web</module>
     </modules>
 
     <properties>
@@ -81,22 +81,22 @@
             <!-- 自家 reactor 坐标钉本仓版本（写 ${revision}）。 -->
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-mask</artifactId>
+                <artifactId>z-security-mask</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-mask-core</artifactId>
+                <artifactId>z-security-mask-core</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-mask-starter</artifactId>
+                <artifactId>z-security-mask-starter</artifactId>
                 <version>${revision}</version>
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-mask-web</artifactId>
+                <artifactId>z-security-mask-web</artifactId>
                 <version>${revision}</version>
             </dependency>
             <!-- 族内依赖钉版本（就近 DM，z-boot-parent 接入面 pin 未收录新族坐标）。 -->

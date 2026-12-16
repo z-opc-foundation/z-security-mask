@@ -1,4 +1,4 @@
-# z-mask
+# z-security-mask
 
 > **脱敏与遮蔽引擎** —— 按敏感命中位置执行遮蔽，策略即数据。
 > 边界一句话：**只做「怎么遮」，不识别、不管密钥、不决定遮不遮。**
@@ -12,12 +12,12 @@
 | 项 | 值 |
 |---|---|
 | 层 | L3 能力仓（可被 Maven Central 口径消费；**本轮不发制品**） |
-| 坐标 | `io.github.yuku123:z-mask`，版本 `1.0.0` |
+| 坐标 | `io.github.yuku123:z-security-mask`，版本 `1.0.0` |
 | parent | `io.github.yuku123:z-boot-parent:1.2.2`（Java 17 / Spring Boot 3.3.13 火车） |
-| 包名 | `com.zifang.z.mask.core.*` |
+| 包名 | `com.zifang.z.security.mask.core.*` |
 | 依赖 | `z-security-sense-core`（**识别结果为输入**，反向不依赖） |
 | 端口 | 8095 |
-| 模块 | `z-mask-core` · `z-mask-starter` · `z-mask-web` |
+| 模块 | `z-security-mask-core` · `z-security-mask-starter` · `z-security-mask-web` |
 
 ## 🎯 能力清单
 
@@ -113,19 +113,19 @@
 ## 🏗️ 项目结构
 
 ```
-z-mask/
+z-security-mask/
 ├── pom.xml
-├── z-mask-core/
-│   └── src/main/java/com/zifang/z/mask/core/
+├── z-security-mask-core/
+│   └── src/main/java/com/zifang/z/security/mask/core/
 │       ├── domain/    MaskPolicy · MaskType
 │       ├── spi/       MaskStrategy · SecretResolver
 │       ├── service/   MaskService（门面）· BuiltinMaskStrategies · MaskResult
 │       └── support/   DefaultPolicies（10 条内置策略）
-├── z-mask-starter/
-│   └── src/main/java/com/zifang/z/mask/starter/config/
+├── z-security-mask-starter/
+│   └── src/main/java/com/zifang/z/security/mask/starter/config/
 │       └── MaskStarterAutoConfiguration   引擎装配（仅此一处）：ObjectProvider 取 SenseService
-└── z-mask-web/
-    └── src/main/java/com/zifang/z/mask/web/
+└── z-security-mask-web/
+    └── src/main/java/com/zifang/z/security/mask/web/
         ├── config/    MaskAutoConfiguration（只管部署关切：数据源 + 健康检查，依赖 starter）
         │              · MaskModuleDataSource · MaskHealthIndicator
         └── api/       MaskHealthController · MaskController
@@ -139,9 +139,9 @@ z-mask/
 
 ```bash
 export JAVA_HOME=/Users/zifang/Library/Java/JavaVirtualMachines/corretto-17.0.19/Contents/Home
-mvn -f z-mask-core/pom.xml test      # 31 例
-mvn -f z-mask-starter/pom.xml test   # 2 例
-mvn -f z-mask-web/pom.xml test       # 4 例
+mvn -f z-security-mask-core/pom.xml test      # 31 例
+mvn -f z-security-mask-starter/pom.xml test   # 2 例
+mvn -f z-security-mask-web/pom.xml test       # 4 例
 ```
 
 > **CI**：push / PR 自动跑 GitHub Actions（`.github/workflows/ci.yml`：JDK 17 + `mvn -B -ntp verify`）。
@@ -170,7 +170,7 @@ minLevel 门控同样贯穿。
 - [`_doc/001_arch/`](_doc/001_arch/) — 架构与口径：
   - [`00-overview.md`](_doc/001_arch/00-overview.md) — 总体设计（模块与依赖方向、两条入口与四条兜底、倒序替换、minLevel 贯穿、四种遮蔽与降级硬约束、密钥永不进策略对象）。
 - [`_doc/002_deploy/`](_doc/002_deploy/) — 部署与运行：
-  - [`00-deploy.md`](_doc/002_deploy/00-deploy.md) — 端口 8095、`Z_MASK_*` 环境变量、`z.base.db.mask.*` 键名模式、密钥给法、建表口径（本仓无 DDL）、构建验证与「起进程」当前状态。
+  - [`00-deploy.md`](_doc/002_deploy/00-deploy.md) — 端口 8095、`Z_SECURITY_MASK_*` 环境变量、`z.base.db.security-mask.*` 键名模式、密钥给法、建表口径（本仓无 DDL）、构建验证与「起进程」当前状态。
 - [`_doc/005_testing/`](_doc/005_testing/) — 验收复跑：
   - [`001_验收复跑.md`](_doc/005_testing/001_验收复跑.md) — 五仓复跑命令、实测读数、已知边界与生产执行清单。
 
@@ -212,7 +212,7 @@ minLevel 门控同样贯穿。
 | [z-llm-agent](https://github.com/z-opc-foundation/z-llm-agent) | CLI Agent 服务化——把本机 CLI agent（CC/Hermes/Qoder 等）暴露成 OpenAI 兼容对话 API |
 | [z-llm-gateway](https://github.com/z-opc-foundation/z-llm-gateway) | LLM 网关——OpenAI/Anthropic 双协议面 + 多 vendor 凭据池、限流与 token 记账 |
 | [z-llm-msghub](https://github.com/z-opc-foundation/z-llm-msghub) | msgHub 中心消息路由——WebSocket 中心枢纽 + Agent 侧客户端 SDK |
-| [z-mask](https://github.com/z-opc-foundation/z-mask) | 脱敏与遮蔽引擎——按敏感命中位置遮蔽，策略即数据 **（本仓）** |
+| [z-security-mask](https://github.com/z-opc-foundation/z-security-mask) | 脱敏与遮蔽引擎——按敏感命中位置遮蔽，策略即数据 **（本仓）** |
 | [z-mcp](https://github.com/z-opc-foundation/z-mcp) | MCP 服务端 + 上游聚合网关——Java 8 手写协议层，Spring Boot 自动装配 |
 | [z-meta](https://github.com/z-opc-foundation/z-meta) | 元数据管理平台——租户/应用/接口清单登记 + @BizModel 业务模型采集 |
 | [z-mill](https://github.com/z-opc-foundation/z-mill) | 资料磨坊——全格式文档转 Markdown/JSON/纯文本/HTML（对标 MinerU） |

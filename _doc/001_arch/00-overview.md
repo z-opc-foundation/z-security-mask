@@ -2,7 +2,7 @@
 
 ## 1. 这仓解决什么问题
 
-拿到「哪里是敏感的」之后，需要一种**可插拔、可自证**的遮蔽手段。z-mask 只做这件事：
+拿到「哪里是敏感的」之后，需要一种**可插拔、可自证**的遮蔽手段。z-security-mask 只做这件事：
 
 ```
 (text, hits) ──▶ 策略匹配（类别 × 分级 → MaskPolicy）──▶ 按位置倒序替换 ──▶ 脱敏后文本 + 明细
@@ -14,22 +14,22 @@
 ## 2. 模块与依赖方向
 
 ```
-z-mask/
-├── z-mask-core/                    纯 Java 领域层，可脱离 Spring 单测（31 例）
-│   └── src/main/java/com/zifang/z/mask/core/
+z-security-mask/
+├── z-security-mask-core/                    纯 Java 领域层，可脱离 Spring 单测（31 例）
+│   └── src/main/java/com/zifang/z/security/mask/core/
 │       ├── domain/    MaskPolicy · MaskType
 │       ├── spi/       MaskStrategy（遮蔽算法扩展点）· SecretResolver（密钥外置）
 │       ├── service/   MaskService（门面）· BuiltinMaskStrategies · MaskResult
 │       └── support/   DefaultPolicies（10 条内置默认策略）
-├── z-mask-starter/                 引擎装配（仅此一处，无 web/健康检查/数据源，2 例）
+├── z-security-mask-starter/                 引擎装配（仅此一处，无 web/健康检查/数据源，2 例）
 │   └── config/    MaskStarterAutoConfiguration（ObjectProvider 惰性取 SenseService）
-└── z-mask-web/                     管控面部署：依赖 starter，只管部署关切（4 例）
-    └── src/main/java/com/zifang/z/mask/web/
+└── z-security-mask-web/                     管控面部署：依赖 starter，只管部署关切（4 例）
+    └── src/main/java/com/zifang/z/security/mask/web/
         ├── config/    MaskAutoConfiguration（数据源 + 健康检查）· MaskModuleDataSource · MaskHealthIndicator
         └── api/       MaskController（/z-team/api/mask/apply）· MaskHealthController（/api/mask/health）
 ```
 
-依赖方向是**单向**的：`z-mask-core → z-security-sense-core`（识别结果作为输入），z-security-sense 反向不依赖本仓。
+依赖方向是**单向**的：`z-security-mask-core → z-security-sense-core`（识别结果作为输入），z-security-sense 反向不依赖本仓。
 全族四层（sense / mask / watermark / audit）互不循环，编排层是唯一横向拼装点。
 **引擎装配只有一处**（starter）：web 不重复定义 `MaskService`；识别服务由 starter 的
 `ObjectProvider` 惰性取，有就用、没有就 `new` 兜底。
@@ -101,7 +101,7 @@ z-mask/
 | 按命中脱敏重载 | ✅ M2 | `mask(String, List)` / `mask(String, SenseResult)` |
 | 策略集持久化（DB） | ❌ M2 | 10 条默认策略在 `support/DefaultPolicies` 代码里，改策略要发版 |
 | 按业务场景切策略集 | ❌ M2 | 编排层已留 `maskPolicySetId` 字段 |
-| 制品 | 不发 | `io.github.yuku123:z-mask:1.0.0` 仅仓内/本地消费 |
+| 制品 | 不发 | `io.github.yuku123:z-security-mask:1.0.0` 仅仓内/本地消费 |
 
 ## 5. 相关文档
 
