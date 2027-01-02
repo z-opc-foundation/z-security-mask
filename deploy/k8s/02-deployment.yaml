@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: z-security-mask
+  namespace: z-security-mask
+  labels:
+    app.kubernetes.io/name: z-security-mask
+    app.kubernetes.io/part-of: z-opc-foundation
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: z-security-mask
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: z-security-mask
+        app.kubernetes.io/part-of: z-opc-foundation
+    spec:
+      containers:
+        - name: z-security-mask
+          image: z-security-mask:20270102-c299e2900b
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8095
+              protocol: TCP
+          env:
+            - name: SERVER_PORT
+              value: "8095"
+            - name: Z_SECURITY_MASK_SERVER_PORT
+              value: "8095"
+            - name: ZEXT_CONSOLE_URL
+              value: "http://z-ext-admin.z-ext.svc.cluster.local:8888"
+            - name: Z_SECURITY_MASK_DB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-mask-db
+                  key: host
+            - name: Z_SECURITY_MASK_DB_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-mask-db
+                  key: port
+            - name: Z_SECURITY_MASK_DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-mask-db
+                  key: database
+            - name: Z_SECURITY_MASK_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-mask-db
+                  key: username
+            - name: Z_SECURITY_MASK_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: z-security-mask-db
+                  key: password
+          startupProbe:
+            tcpSocket:
+              port: 8095
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            tcpSocket:
+              port: 8095
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8095
+            periodSeconds: 20
+            failureThreshold: 3

@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: z-security-mask
+  namespace: z-security-mask
+  labels:
+    app.kubernetes.io/name: z-security-mask
+    app.kubernetes.io/part-of: z-opc-foundation
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: z-security-mask
+  ports:
+    - name: http
+      port: 8095
+      targetPort: 8095
+      nodePort: 32125
